@@ -1,0 +1,105 @@
+{
+    "effect_key": "fx.jormundgander-fx.enter_banish_opponent_non_gold",
+    "identity": {
+        "master_slug": "jormundgander-fx",
+        "name": "Jormundgander",
+        "edition": "Toolkit FX 2025 (1003_023) y Leyendas Bloque Furia 2 (1009_109)",
+        "format": "furia_extendido"
+    },
+    "version": 3,
+    "status": "fully_automated",
+    "automation_level": "full",
+    "source": {
+        "type": "eryzer_local",
+        "document": "external_cards (Códice, master_slug jormundgander-FX, impresiones 1003_023 y 1009_109)",
+        "section": "jormundgander-fx.printed_text",
+        "hash": "7c1f6953faf9a41c2d3f44ce724d9198d0ec4932dac91a130f046217d34f35fc",
+        "card_text": "Furia. Indestructible.\nCuando entra en juego, puedes Barajar hasta dos cartas de tu Cementerio y Robar hasta dos cartas. \nCuando entra en juego, puedes Desterrar una carta oponente que no sea Oro.",
+        "ability_text": "Cuando entra en juego, puedes Desterrar una carta oponente que no sea Oro.",
+        "dar_document": "DAR Furia Extendido",
+        "dar_revision": "agosto-2025",
+        "dar_pages": [
+            11,
+            15,
+            20,
+            28
+        ],
+        "dar_sections": [
+            "4.2 Habilidades Disparadas",
+            "4.8 Resolución de Múltiples habilidades disparadas",
+            "6.4 Objetivos",
+            "8.11 Desterrar"
+        ]
+    },
+    "compatibility": {
+        "engine_min": "motor-v1",
+        "required_opcodes": [
+            "move_card"
+        ]
+    },
+    "trigger": {
+        "type": "enters_play",
+        "source_zones": [
+            "defense_line",
+            "attack_line"
+        ],
+        "optional": true,
+        "response_window": true,
+        "fire_conditions": [
+            {
+                "type": "query_has_cards",
+                "query": {
+                    "owner": "any",
+                    "controlled_by": "opponent",
+                    "zones": [
+                        "defense_line",
+                        "attack_line",
+                        "support_line"
+                    ],
+                    "exclude_card_types": [
+                        "Oro"
+                    ],
+                    "visible_only": true,
+                    "exclude_if_protected_from_ally_abilities": true,
+                    "exclude_if_protected_from_ally_destroy_banish": true,
+                    "exclude_if_unbanishable": true
+                }
+            }
+        ]
+    },
+    "conditions": [],
+    "choices": [
+        {
+            "key": "banish_target",
+            "type": "single_card",
+            "optional": false,
+            "prompt": "Elige la carta oponente en juego que no sea Oro para Desterrar.",
+            "query": {
+                "owner": "any",
+                "controlled_by": "opponent",
+                "zones": [
+                    "defense_line",
+                    "attack_line",
+                    "support_line"
+                ],
+                "exclude_card_types": [
+                    "Oro"
+                ],
+                "visible_only": true,
+                "exclude_if_protected_from_ally_abilities": true,
+                "exclude_if_protected_from_ally_destroy_banish": true,
+                "exclude_if_unbanishable": true
+            }
+        }
+    ],
+    "operations": [
+        {
+            "opcode": "move_card",
+            "target": "choice:banish_target",
+            "optional_target": true,
+            "to_zone": "banishment",
+            "allow_opponent": true
+        }
+    ],
+    "fallback": "manual"
+}

@@ -1,0 +1,102 @@
+{
+    "effect_key": "fx.abhartach-fx.enter_destroy_opponent_ally_max_cost_3",
+    "identity": {
+        "master_slug": "abhartach-fx",
+        "name": "Abhartach",
+        "edition": "Guardianes de Daana (146_228)",
+        "format": "furia_extendido"
+    },
+    "version": 1,
+    "status": "fully_automated",
+    "automation_level": "full",
+    "source": {
+        "type": "eryzer_local",
+        "document": "external_cards (Códice, master_slug abhartach-FX, external_id 146_228)",
+        "section": "abhartach-fx.printed_text",
+        "hash": "c663b3c829e71c8fe60d50f603f55bcac89b0e7128f769de4fe960cc81e04525",
+        "card_text": "Imbloqueable.\nCuando entra en juego, puedes Destruir un Aliado oponente de coste 3 o menos.\nSi sólo controlas Aliados Sombra, puedes Desterrarlo de tu Cementerio para Destruir un Aliado oponente de coste 1 o menos.",
+        "ability_text": "Cuando entra en juego, puedes Destruir un Aliado oponente de coste 3 o menos.",
+        "dar_document": "DAR Furia Extendido",
+        "dar_revision": "agosto-2025",
+        "dar_pages": [
+            11,
+            20,
+            28,
+            29
+        ],
+        "dar_sections": [
+            "4.2 Habilidades Disparadas",
+            "6.4 Objetivos",
+            "8.12 Destruir",
+            "8.18 Indestructible"
+        ]
+    },
+    "compatibility": {
+        "engine_min": "motor-v1",
+        "required_opcodes": [
+            "destroy_card"
+        ]
+    },
+    "trigger": {
+        "type": "enters_play",
+        "source_zones": [
+            "defense_line",
+            "attack_line"
+        ],
+        "optional": true,
+        "response_window": true,
+        "fire_conditions": [
+            {
+                "type": "query_has_cards",
+                "query": {
+                    "owner": "any",
+                    "controlled_by": "opponent",
+                    "zones": [
+                        "defense_line",
+                        "attack_line"
+                    ],
+                    "card_types": [
+                        "Aliado"
+                    ],
+                    "maximum_cost": 3,
+                    "visible_only": true,
+                    "exclude_if_protected_from_ally_abilities": true,
+                    "exclude_if_protected_from_ally_destroy_banish": true,
+                    "exclude_if_indestructible": true
+                }
+            }
+        ]
+    },
+    "conditions": [],
+    "choices": [
+        {
+            "key": "destroy_target",
+            "type": "single_card",
+            "optional": false,
+            "prompt": "Elige un Aliado oponente de coste 3 o menos para Destruir.",
+            "query": {
+                "owner": "any",
+                "controlled_by": "opponent",
+                "zones": [
+                    "defense_line",
+                    "attack_line"
+                ],
+                "card_types": [
+                    "Aliado"
+                ],
+                "maximum_cost": 3,
+                "visible_only": true,
+                "exclude_if_protected_from_ally_abilities": true,
+                "exclude_if_protected_from_ally_destroy_banish": true,
+                "exclude_if_indestructible": true
+            }
+        }
+    ],
+    "operations": [
+        {
+            "opcode": "destroy_card",
+            "target": "choice:destroy_target"
+        }
+    ],
+    "fallback": "manual"
+}

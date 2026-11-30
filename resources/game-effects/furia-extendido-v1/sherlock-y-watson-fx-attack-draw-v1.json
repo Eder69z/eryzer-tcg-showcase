@@ -1,0 +1,26 @@
+{
+    "effect_key": "fx.sherlock-y-watson-fx.attack_draw_one",
+    "identity": {"master_slug": "sherlock-y-watson-FX", "name": "Sherlock y Watson", "edition": "Casa MyL Promos (1006_016)", "format": "furia_extendido"},
+    "version": 1,
+    "status": "fully_automated",
+    "automation_level": "full",
+    "source": {
+        "type": "eryzer_local", "document": "external_cards (Códice, master_slug sherlock-y-watson-FX, external_id 1006_016)",
+        "section": "sherlock-y-watson-FX.printed_text", "hash": "84377e529078ccc73d181bc309ceade3d39482bc50d8d7441eec828710f81012",
+        "card_text": "Imbloqueable. Cuando entra en juego, puedes buscar en tu Castillo una carta de coste 2 o menos, que no sea Talismán y ponerla en tu mano. Cuando ataca, puedes Robar una carta.",
+        "ability_text": "Cuando ataca, puedes Robar una carta.",
+        "dar_document": "DAR Furia Extendido", "dar_revision": "agosto-2025", "dar_pages": [11, 30],
+        "dar_sections": ["4.2 Habilidades Disparadas", "8.22 Robar"]
+    },
+    "compatibility": {"engine_min": "motor-v1", "required_opcodes": ["draw_cards"]},
+    "trigger": {
+        "type": "declared_attacker", "source_zones": ["attack_line"], "optional": true,
+        "response_window": true
+    },
+    "conditions": [],
+    "choices": [],
+    "operations": [
+        {"opcode": "draw_cards", "player": "controller", "quantity": 1}
+    ],
+    "fallback": "manual"
+}

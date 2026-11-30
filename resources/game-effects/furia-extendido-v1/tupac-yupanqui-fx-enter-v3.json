@@ -1,0 +1,136 @@
+{
+    "effect_key": "fx.tupac-yupanqui-fx.enter_shuffle_cemetery_draw",
+    "identity": {
+        "master_slug": "tupac-yupanqui-fx",
+        "name": "Túpac Yupanqui",
+        "edition": "Furia Extendido (123_017, 123_271, Guerreros del Sol)",
+        "format": "furia_extendido"
+    },
+    "version": 3,
+    "status": "fully_automated",
+    "automation_level": "full",
+    "source": {
+        "type": "eryzer_local",
+        "document": "external_cards (Códice, master_slug tupac-yupanqui-FX, external_id 123_017)",
+        "section": "tupac-yupanqui-FX.printed_text",
+        "hash": "032ed57134bc3d733bcdd5bca6497337b3c0b8e6a3c6fb15fa4d4a7b87a388f1",
+        "card_text": "Imbloqueable (No puede ser bloqueado).\nCuando entra en juego, elige un Aliado Caballero. Baraja hasta tantas cartas de tu Cementerio como Fuerza tenga ese Aliado y Roba dos cartas.",
+        "ability_text": "Cuando entra en juego, elige un Aliado Caballero. Baraja hasta tantas cartas de tu Cementerio como Fuerza tenga ese Aliado y Roba dos cartas.",
+        "dar_document": "DAR Furia Extendido",
+        "dar_revision": "agosto-2025",
+        "dar_pages": [
+            11,
+            20,
+            26,
+            28,
+            30
+        ],
+        "dar_sections": [
+            "4.2 Habilidades Disparadas",
+            "6.4 Objetivos",
+            "8.4 Barajar",
+            "8.14 Fuerza",
+            "8.22 Robar"
+        ]
+    },
+    "compatibility": {
+        "engine_min": "motor-v1",
+        "required_opcodes": [
+            "shuffle_cards_into_castle",
+            "draw_cards"
+        ]
+    },
+    "trigger": {
+        "type": "enters_play",
+        "source_zones": [
+            "defense_line",
+            "attack_line"
+        ],
+        "optional": false,
+        "response_window": true,
+        "fire_conditions": [
+            {
+                "type": "query_has_cards",
+                "query": {
+                    "owner": "controller",
+                    "zones": [
+                        "cemetery"
+                    ],
+                    "visible_only": true,
+                    "exclude_if_cannot_shuffle": true
+                }
+            },
+            {
+                "type": "query_has_cards",
+                "query": {
+                    "owner": "any",
+                    "zones": [
+                        "defense_line",
+                        "attack_line"
+                    ],
+                    "card_types": [
+                        "Aliado"
+                    ],
+                    "races": [
+                        "Caballero"
+                    ],
+                    "minimum_effective_strength": 1,
+                    "visible_only": true
+                }
+            }
+        ]
+    },
+    "conditions": [],
+    "choices": [
+        {
+            "key": "knight",
+            "type": "single_card",
+            "optional": false,
+            "prompt": "Elige un Aliado Caballero.",
+            "query": {
+                "owner": "any",
+                "zones": [
+                    "defense_line",
+                    "attack_line"
+                ],
+                "card_types": [
+                    "Aliado"
+                ],
+                "races": [
+                    "Caballero"
+                ],
+                "minimum_effective_strength": 1,
+                "visible_only": true
+            }
+        },
+        {
+            "key": "shuffle_cards",
+            "type": "multi_card",
+            "optional": false,
+            "minimum": 1,
+            "maximum": 50,
+            "maximum_from_strength_of": "knight",
+            "prompt": "Elige hasta tantas cartas de tu Cementerio como Fuerza tenga ese Aliado para Barajar en tu Castillo.",
+            "query": {
+                "owner": "controller",
+                "zones": [
+                    "cemetery"
+                ],
+                "visible_only": true,
+                "exclude_if_cannot_shuffle": true
+            }
+        }
+    ],
+    "operations": [
+        {
+            "opcode": "shuffle_cards_into_castle",
+            "targets": "choice:shuffle_cards"
+        },
+        {
+            "opcode": "draw_cards",
+            "player": "controller",
+            "quantity": 2
+        }
+    ],
+    "fallback": "manual"
+}
